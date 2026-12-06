@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#171512"/>
+  <path d="M0 536h1200v164H0z" fill="#c8b7fa"/>
+  <path d="M0 562h1200M0 610h1200M0 658h1200" stroke="#171512" stroke-width="3" opacity=".32"/>
+  <path d="M62 64h12v24H62zm18 0h12v24H80z" fill="#ffcc00"/>
+  <text x="104" y="88" fill="#f5ecd9" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">ZERO-TRUST F1 ORCHESTRATOR</text>
+  <text x="58" y="231" fill="#ffcc00" font-family="Arial,sans-serif" font-size="112" font-weight="900" letter-spacing="-8">APEX</text>
+  <text x="58" y="340" fill="#f5ecd9" font-family="Arial,sans-serif" font-size="96" font-weight="900" letter-spacing="-6">GUARDIAN</text>
+  <text x="66" y="398" fill="#c8b7fa" font-family="monospace" font-size="22" letter-spacing="3">GOVERNED AGENTS. RACE-READY REASONING.</text>
+  <rect x="68" y="465" width="240" height="74" rx="8" fill="#ff835f" stroke="#171512" stroke-width="8"/>
+  <text x="188" y="512" fill="#171512" font-family="monospace" font-size="26" font-weight="700" text-anchor="middle">GATEKEEPER</text>
+  <path d="M330 502h94" stroke="#171512" stroke-width="10"/>
+  <path d="m406 482 30 20-30 20" fill="none" stroke="#171512" stroke-width="10" stroke-linecap="square"/>
+  <rect x="455" y="465" width="166" height="74" rx="8" fill="#ffcc00" stroke="#171512" stroke-width="8"/>
+  <text x="538" y="511" fill="#171512" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle">ALLOW</text>
+  <path d="M645 502h86" stroke="#171512" stroke-width="10"/>
+  <path d="m713 482 30 20-30 20" fill="none" stroke="#171512" stroke-width="10" stroke-linecap="square"/>
+  <rect x="764" y="465" width="328" height="74" rx="8" fill="#a7d6e8" stroke="#171512" stroke-width="8"/>
+  <text x="928" y="511" fill="#171512" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle">F1 STRATEGY BRAIN</text>
+  <circle cx="1095" cy="170" r="52" fill="#ff835f" stroke="#f5ecd9" stroke-width="8"/>
+  <path d="M1095 135v42m0 22v2" stroke="#171512" stroke-width="12" stroke-linecap="round"/>
+</svg>

@@ -1,8 +1,19 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 
+type ArrowDirection = 'down' | 'downRight' | 'upRight'
+
+function HugeArrow({ direction, size, className }: { direction: ArrowDirection; size: number; className?: string }) {
+  const paths: Record<ArrowDirection, string> = {
+    down: 'M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9',
+    downRight: 'M9 17.3497C9 17.3497 15.9383 17.8924 16.9154 16.9154C17.8924 15.9383 17.3496 9 17.3496 9M16.5 16.5L6.5 6.5',
+    upRight: 'M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5',
+  }
+
+  return <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d={paths[direction]} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+}
+
 const projects = [
   {
-    number: '01',
     type: 'AI infrastructure',
     year: '2026',
     title: 'Fuse',
@@ -12,9 +23,9 @@ const projects = [
     visual: 'orbit',
     image: '/fuse.svg',
     url: 'https://getfuse.online',
+    comingSoon: false,
   },
   {
-    number: '02',
     type: 'Mobile geofencing',
     year: '2025',
     title: 'SIWES-PRO',
@@ -24,9 +35,9 @@ const projects = [
     visual: 'siwes',
     image: '/siwes-pro.svg',
     url: undefined,
+    comingSoon: false,
   },
   {
-    number: '03',
     type: 'Blockchain payments',
     year: '2026',
     title: 'Chaint',
@@ -36,9 +47,9 @@ const projects = [
     visual: 'blocks',
     image: '/chaint.svg',
     url: 'https://chat-to-cashout.vercel.app/',
+    comingSoon: false,
   },
   {
-    number: '04',
     type: 'Voice AI tutoring',
     year: '2026',
     title: 'Study Buddy',
@@ -48,6 +59,18 @@ const projects = [
     visual: 'signal',
     image: '/study-buddy.svg',
     url: undefined,
+    comingSoon: false,
+  },
+  {
+    type: 'AI security / agent defense',
+    year: '2025',
+    title: 'Apex Guardian',
+    description: 'A zero-trust F1 strategy orchestrator: deterministic prompt screening and a Power Fx kill switch keep unsafe or off-topic requests away from the strategy agent.',
+    tags: ['AI security', 'Zero trust', 'Microsoft AI Foundry'],
+    className: 'project-lilac',
+    image: '/apex-guardian.svg',
+    url: undefined,
+    comingSoon: true,
   },
 ] as const
 
@@ -80,7 +103,7 @@ function useReveal() {
 
 function ProjectVisual({ image, title }: { image: string; title: string }) {
   return (
-    <div className={`project-visual project-image${title === 'Study Buddy' ? ' study-buddy-image' : ''}`}>
+    <div className={`project-visual project-image${title === 'Study Buddy' ? ' study-buddy-image' : title === 'Apex Guardian' ? ' apex-guardian-image' : ''}`}>
       <img src={image} alt={`${title} project visual`} />
       {(title === 'Fuse' || title === 'Chaint') && (
         <span className="fuse-visit" aria-hidden="true">
@@ -99,6 +122,19 @@ function MyPortfolio() {
   const pageRef = useReveal()
   const [terminalLines, setTerminalLines] = useState<string[]>([])
   const [command, setCommand] = useState('')
+  const [certificateOpen, setCertificateOpen] = useState(false)
+  const closeCertificateRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!certificateOpen) return
+
+    closeCertificateRef.current?.focus()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setCertificateOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [certificateOpen])
 
   function runCommand(event: FormEvent) {
     event.preventDefault()
@@ -120,13 +156,13 @@ function MyPortfolio() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Lawal Adamu home"><span className="brand-mark">LA</span><span>Lawal Adamu<span className="brand-dot">.</span></span></a>
         <nav className="nav-links" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#lab">Lab</a></nav>
-        <a className="button button-dark" href="mailto:adamulawal809@gmail.com">Let's talk <span>↗</span></a>
+        <a className="button button-dark" href="mailto:adamulawal809@gmail.com">Let's talk <HugeArrow direction="upRight" size={18} /></a>
       </header>
 
       <main id="top">
         <section className="hero ruled">
-          <div className="hero-copy reveal"><p className="eyebrow"><span className="status-dot" /> AI engineer / full stack developer / security practitioner</p><h1>I build <span className="marker">intelligent</span> systems with an edge.</h1><p className="hero-intro">I’m Lawal Adamu, founder of Fuse. I develop AI products and secure infrastructure, turning ambitious ideas into working systems.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <span>↓</span></a><a className="text-link" href="#about">Meet Lawal <span>↗</span></a></div></div>
-          <div className="hero-art reveal reveal-delay" aria-label="Lawal Adamu portrait and developer illustration"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><img className="profile-photo" src="/lawal-adamu.jpg" alt="Lawal Adamu wearing traditional Nigerian attire" /><div className="code-card"><span className="code-line"><i>const</i> focus = <b>"build + secure"</b>;</span><span className="code-line">focus.<em>ship</em>(); <strong>→</strong></span></div><div className="hero-icon"><svg viewBox="0 0 160 160" role="img" aria-label="A pixelated lightning bolt"><path d="M92 10 32 91h39l-8 59 65-91H87z" fill="#ffcc00" stroke="#181714" strokeWidth="8" strokeLinejoin="round" /><path d="m105 23-22 31" stroke="#fff6df" strokeWidth="7" strokeLinecap="round" /></svg></div><span className="sticker sticker-left">BUILD<br />BOLDLY</span><span className="sticker sticker-right">01<br /><small>/ 04</small></span><span className="arrow-scribble">↘</span></div>
+          <div className="hero-copy reveal"><p className="eyebrow"><span className="status-dot" /> AI engineer / full stack developer / security practitioner</p><h1>I build <span className="marker">intelligent</span> systems with an edge.</h1><p className="hero-intro">I’m Lawal Adamu, founder of Fuse. I develop AI products and secure infrastructure, turning ambitious ideas into working systems.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <HugeArrow direction="down" size={18} /></a><a className="text-link" href="#about">Meet Lawal <HugeArrow direction="upRight" size={16} /></a></div></div>
+          <div className="hero-art reveal reveal-delay" aria-label="Lawal Adamu portrait and developer illustration"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><img className="profile-photo" src="/lawal-adamu.jpg" alt="Lawal Adamu wearing traditional Nigerian attire" /><div className="code-card"><span className="code-line"><i>const</i> focus = <b>"AI + security"</b>;</span><span className="code-line">focus.<em>govern</em>(); <HugeArrow direction="upRight" size={15} /></span></div><div className="hero-icon"><svg viewBox="0 0 160 160" role="img" aria-label="A pixelated lightning bolt"><path d="M92 10 32 91h39l-8 59 65-91H87z" fill="#ffcc00" stroke="#181714" strokeWidth="8" strokeLinejoin="round" /><path d="m105 23-22 31" stroke="#fff6df" strokeWidth="7" strokeLinecap="round" /></svg></div><span className="sticker sticker-left">BUILD<br />BOLDLY</span><span className="sticker sticker-right">AI<br /><small>/ SEC</small></span><HugeArrow className="arrow-scribble" direction="downRight" size={76} /></div>
         </section>
 
         <section className="stats-band"><div><strong>09</strong><span>LLM providers<br />routed by Fuse</span></div><div><strong>40</strong><span>evaluation prompts<br />in Apex Guardian</span></div><div><strong>01</strong><span>global Educators Hub<br />contribution</span></div></section>
@@ -143,15 +179,16 @@ function MyPortfolio() {
               window.open(project.url, '_blank', 'noopener,noreferrer')
             }
           } : undefined}
-        ><div className="project-topline"><span>{project.number} / {project.type}</span><span>{project.year}</span></div><ProjectVisual image={project.image} title={project.title} /><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}</div></section>
+        ><div className="project-topline"><span>{project.type}</span><span>{project.comingSoon ? 'Coming soon' : project.year}</span></div><ProjectVisual image={project.image} title={project.title} /><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}</div></section>
 
-        <section id="about" className="about-section ruled"><div className="about-stamp">LAWAL<br /><span>ADAMU</span></div><div className="about-copy reveal"><p className="eyebrow">02 / About the builder</p><h2>AI mind.<br /><span className="marker marker-lilac">Security first.</span></h2><p>I’m Lawal Adamu, an AI engineer, full stack developer, and cybersecurity practitioner studying Information Technology at Nile University of Nigeria.</p><p>I founded Fuse to help autonomous agents use compute responsibly. I also built Study Buddy, a voice tutor with citation-locked RAG, affect-aware personas, and multi-model routing. My systems work connects React Native, Cloudflare Workers, Supabase pgvector, R2 staging, and governed AI spend.</p><p>My security work covers red-team research, Mythic C2 environments, reconnaissance, and zero-trust agent design. Apex Guardian, my Microsoft Virtual Agent-a-Thon project, uses a deterministic ALLOW or DENY gatekeeper and Power Fx kill switch to defend an F1 strategy orchestrator against prompt injection. I was also selected as a global Level 3 contributor for Microsoft and Founderz Educators Hub and completed the Founderz Agent Architect programme.</p><a className="text-link" href="mailto:adamulawal809@gmail.com">Start a conversation <span>↗</span></a></div><div className="about-totem reveal reveal-delay"><div className="totem-head"><span className="eye" /><span className="eye" /><span className="mouth" /></div><div className="totem-body"><span>BUILD<br />SMART<br />STAY<br /><em>SECURE</em></span></div><span className="totem-label">LAWAL / LA-08</span></div></section>
+        <section id="about" className="about-section ruled"><div className="about-stamp">LAWAL<br /><span>ADAMU</span></div><div className="about-copy reveal"><p className="eyebrow">02 / About the builder</p><h2>AI mind.<br /><span className="marker marker-lilac">Security first.</span></h2><p>I’m Lawal Adamu, an AI engineer, full stack developer, and cybersecurity practitioner studying Information Technology at Nile University of Nigeria.</p><p>I founded Fuse to help autonomous agents use compute responsibly. I also built Study Buddy, a voice tutor with citation-locked RAG, affect-aware personas, and multi-model routing. My systems work connects React Native, Cloudflare Workers, Supabase pgvector, R2 staging, and governed AI spend.</p><p>My security work covers red-team research, Mythic C2 environments, reconnaissance, and zero-trust agent design. Apex Guardian, my Microsoft Virtual Agent-a-Thon project, uses a deterministic ALLOW or DENY gatekeeper and Power Fx kill switch to defend an F1 strategy orchestrator against prompt injection. I was also selected as a global Level 3 contributor for Microsoft and Founderz Educators Hub and completed the Founderz Agent Architect programme.</p><a className="text-link" href="mailto:adamulawal809@gmail.com">Start a conversation <span>↗</span></a></div><div className="about-totem reveal reveal-delay"><button className="mascot-trigger" type="button" aria-label="Open my Agent Master certificate" aria-haspopup="dialog" onClick={() => setCertificateOpen(true)}><span className="mascot-flipper"><span className="mascot-face"><img src="/lawal-smiley-mascot.png" alt="" /></span><span className="mascot-prompt">TAP TO SEE<br />THE MAGIC <HugeArrow direction="upRight" size={24} /></span></span></button><div className="totem-body"><span>BUILD<br />SMART<br />STAY<br /><em>SECURE</em></span></div><span className="totem-label">LAWAL / LA-08</span></div></section>
 
         <section id="lab" className="lab-section"><div className="section-heading reveal"><p className="eyebrow">03 / The lab</p><h2>Experiments,<br /><span className="outline-text">systems, and ideas.</span></h2></div><div className="terminal-wrap reveal"><div className="terminal-bar"><div className="terminal-lights"><span /><span /><span /></div><span>lawal@fuse: ~/now</span><span className="terminal-status">● ready</span></div><div className="terminal-body" aria-live="polite"><p><span className="terminal-prompt">➜</span> <span className="terminal-path">~/now</span> <span className="terminal-command">cat current_focus.txt</span></p><p className="terminal-response">governed AI agents, secure systems,<br />and products that people can trust.</p><p><span className="terminal-prompt">➜</span> <span className="terminal-path">~/now</span> <span className="terminal-command">ls -la focus/</span></p><p className="terminal-response file-list">fuse/ &nbsp; study-buddy/ &nbsp; apex-guardian/<br />security-research/ &nbsp; chaint/</p>{terminalLines.map((line, index) => <p className={index % 2 ? 'terminal-response' : ''} key={`${line}-${index}`}>{line}</p>)}<p className="terminal-hint">Try <b>help</b>, <b>about</b>, <b>work</b>, <b>skills</b>, or <b>clear</b>.</p></div><form className="terminal-form" onSubmit={runCommand}><label htmlFor="terminal-input"><span className="terminal-prompt">➜</span> <span className="terminal-path">~/now</span></label><input id="terminal-input" value={command} onChange={(event) => setCommand(event.target.value)} autoComplete="off" spellCheck={false} aria-label="Terminal command" /></form></div></section>
 
         <section className="contact-section"><div className="contact-scribble">LET’S SHIP<br />WITH INTENT.</div><div className="contact-content reveal"><p className="eyebrow">Have a challenging idea?</p><h2>Let’s build<br /><span className="marker">what’s next.</span></h2><a className="email-link" href="mailto:adamulawal809@gmail.com">adamulawal809@gmail.com <span>↗</span></a></div><div className="contact-icon" aria-hidden="true">✦</div></section>
       </main>
       <footer className="site-footer"><span>© 2026 Lawal Adamu</span><span>AI, security, and useful systems</span><a href="#top">Back to top ↑</a></footer>
+      {certificateOpen && <div className="certificate-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCertificateOpen(false) }}><section className="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title"><div className="certificate-modal-bar"><span>ACHIEVEMENT UNLOCKED</span><button ref={closeCertificateRef} className="certificate-close" type="button" aria-label="Close certificate" onClick={() => setCertificateOpen(false)}>×</button></div><h2 id="certificate-title">Agent Master<br /><span>Founderz × Microsoft</span></h2><img src="/lawal-agent-master-certificate.png" alt="Founderz and Microsoft Agent Master certificate of completion awarded to Lawal Adamu" /><p>Certified Agent Master · Promotion 2026</p></section></div>}
     </div>
   )
 }
