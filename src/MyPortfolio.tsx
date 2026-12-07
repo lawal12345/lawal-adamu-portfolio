@@ -1,15 +1,17 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 
-type ArrowDirection = 'down' | 'downRight' | 'upRight'
+type ArrowDirection = 'down' | 'downRight' | 'upRight' | 'towardPortrait'
 
 function HugeArrow({ direction, size, className }: { direction: ArrowDirection; size: number; className?: string }) {
   const paths: Record<ArrowDirection, string> = {
     down: 'M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9',
     downRight: 'M9 17.3497C9 17.3497 15.9383 17.8924 16.9154 16.9154C17.8924 15.9383 17.3496 9 17.3496 9M16.5 16.5L6.5 6.5',
     upRight: 'M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5',
+    towardPortrait: 'M2 12H96M82 3L96 12L82 21',
   }
+  const pointsTowardPortrait = direction === 'towardPortrait'
 
-  return <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d={paths[direction]} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  return <svg className={className} width={size} height={pointsTowardPortrait ? size * 0.24 : size} viewBox={pointsTowardPortrait ? '0 0 100 24' : '0 0 24 24'} fill="none" aria-hidden="true" focusable="false"><path d={paths[direction]} stroke="currentColor" strokeWidth={pointsTowardPortrait ? '2.5' : '1.5'} strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
 const projects = [
@@ -162,7 +164,7 @@ function MyPortfolio() {
       <main id="top">
         <section className="hero ruled">
           <div className="hero-copy reveal"><p className="eyebrow"><span className="status-dot" /> AI engineer / full stack developer / security practitioner</p><h1>I build <span className="marker">intelligent</span> systems with an edge.</h1><p className="hero-intro">I’m Lawal Adamu, founder of Fuse. I develop AI products and secure infrastructure, turning ambitious ideas into working systems.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <HugeArrow direction="down" size={18} /></a><a className="text-link" href="#about">Meet Lawal <HugeArrow direction="upRight" size={16} /></a></div></div>
-          <div className="hero-art reveal reveal-delay" aria-label="Lawal Adamu portrait and developer illustration"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><img className="profile-photo" src="/lawal-adamu.jpg" alt="Lawal Adamu wearing traditional Nigerian attire" /><div className="code-card"><span className="code-line"><i>const</i> focus = <b>"AI + security"</b>;</span><span className="code-line">focus.<em>govern</em>(); <HugeArrow direction="upRight" size={15} /></span></div><div className="hero-icon"><svg viewBox="0 0 160 160" role="img" aria-label="A pixelated lightning bolt"><path d="M92 10 32 91h39l-8 59 65-91H87z" fill="#ffcc00" stroke="#181714" strokeWidth="8" strokeLinejoin="round" /><path d="m105 23-22 31" stroke="#fff6df" strokeWidth="7" strokeLinecap="round" /></svg></div><span className="sticker sticker-left">BUILD<br />BOLDLY</span><span className="sticker sticker-right">AI<br /><small>/ SEC</small></span><HugeArrow className="arrow-scribble" direction="downRight" size={76} /></div>
+          <div className="hero-art reveal reveal-delay" aria-label="Lawal Adamu portrait and developer illustration"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><img className="profile-photo" src="/lawal-adamu.jpg" alt="Lawal Adamu wearing traditional Nigerian attire" /><div className="code-card"><span className="code-line"><i>const</i> focus = <b>"AI + security"</b>;</span><span className="code-line">focus.<em>govern</em>(); <HugeArrow direction="upRight" size={15} /></span></div><div className="hero-icon"><svg viewBox="0 0 160 160" role="img" aria-label="A pixelated lightning bolt"><path d="M92 10 32 91h39l-8 59 65-91H87z" fill="#ffcc00" stroke="#181714" strokeWidth="8" strokeLinejoin="round" /><path d="m105 23-22 31" stroke="#fff6df" strokeWidth="7" strokeLinecap="round" /></svg></div><span className="sticker sticker-left">BUILD<br />BOLDLY</span><span className="sticker sticker-right">AI<br /><small>/ SEC</small></span><HugeArrow className="arrow-scribble" direction="towardPortrait" size={160} /></div>
         </section>
 
         <section className="stats-band"><div><strong>09</strong><span>LLM providers<br />routed by Fuse</span></div><div><strong>40</strong><span>evaluation prompts<br />in Apex Guardian</span></div><div><strong>01</strong><span>global Educators Hub<br />contribution</span></div></section>
