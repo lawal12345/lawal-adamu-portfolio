@@ -110,13 +110,16 @@ h1 { max-width: 740px; margin-bottom: 33px; font-size: clamp(62px, 8.5vw, 125px)
 @media (max-width: 620px) { .totem-head { margin-bottom: 22px; }.fuse-visit { width: 112px; right: 5px; bottom: 4px; }.fuse-visit span { right: 17px; bottom: 6px; font-size: 8px; } }
 
 .project-lilac { background: var(--lilac); }
-.project-card:last-child { grid-column: span 2; }
-.project-card:last-child .project-visual { height: 300px; }
-.project-image.apex-guardian-image { background: var(--ink); }
+.project-card:last-child { grid-column: 2 / span 2; justify-self: center; width: calc((100% - 20px) / 2); }
+.project-card:last-child .project-visual { height: 255px; }
+.project-image.apex-guardian-image { background: var(--lilac); }
 .project-image.apex-guardian-image img { object-fit: contain; }
+.project-topline { align-items: center; }
+.coming-soon-badge { border: 2px solid var(--ink); background: var(--orange); box-shadow: 2px 2px 0 var(--ink); padding: 1px 5px; font-size: 8px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .arrow-scribble { color: var(--ink); }
 .code-card { display: grid; gap: 4px; }
 .code-card svg { vertical-align: middle; color: var(--orange); }
+.about-copy .text-link svg { vertical-align: middle; color: var(--orange); }
 
 .mascot-trigger {
   position: relative;
@@ -200,12 +203,14 @@ h1 { max-width: 740px; margin-bottom: 33px; font-size: clamp(62px, 8.5vw, 125px)
 @keyframes certificate-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes certificate-pop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (max-width: 620px) {
-  .project-card:last-child { grid-column: auto; }
-  .project-card:last-child .project-visual { height: 220px; }
+  .project-card:last-child { grid-column: auto; justify-self: stretch; width: auto; }
   .mascot-trigger { width: 140px; height: 110px; margin-bottom: 22px; }
   .certificate-backdrop { padding: 14px; }
   .certificate-modal { max-height: 94vh; }
   .certificate-modal img { max-height: 55vh; }
+}
+@media (min-width: 621px) and (max-width: 1100px) {
+  .project-card:last-child { grid-column: 1 / span 2; width: calc((100% - 20px) / 2); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mascot-flipper { animation: none; }
