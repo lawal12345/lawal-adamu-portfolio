@@ -1,4 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
+import { GithubIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 
 type ArrowDirection = 'down' | 'downRight' | 'upRight' | 'portraitArrow'
 
@@ -189,7 +191,7 @@ function MyPortfolio() {
 
         <section className="contact-section"><div className="contact-scribble">LET’S SHIP<br />WITH INTENT.</div><div className="contact-content reveal"><p className="eyebrow">Have a challenging idea?</p><h2>Let’s build<br /><span className="marker">what’s next.</span></h2><a className="email-link" href="mailto:adamulawal809@gmail.com">adamulawal809@gmail.com <span>↗</span></a></div><div className="contact-icon" aria-hidden="true">✦</div></section>
       </main>
-      <footer className="site-footer"><span>© 2026 Lawal Adamu</span><span>AI, security, and useful systems</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="site-footer"><span>© 2026 Lawal Adamu</span><span>AI, security, and useful systems</span><a className="github-link" href="https://github.com/lawal12345/" target="_blank" rel="noopener noreferrer" aria-label="Visit Lawal Adamu on GitHub"><HugeiconsIcon icon={GithubIcon} size={16} strokeWidth={1.5} /> GitHub</a><a href="#top">Back to top ↑</a></footer>
       {certificateOpen && <div className="certificate-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCertificateOpen(false) }}><section className="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title"><div className="certificate-modal-bar"><span>ACHIEVEMENT UNLOCKED</span><button ref={closeCertificateRef} className="certificate-close" type="button" aria-label="Close certificate" onClick={() => setCertificateOpen(false)}>×</button></div><h2 id="certificate-title">Agent Master<br /><span>Founderz × Microsoft</span></h2><img src="/lawal-agent-master-certificate.png" alt="Founderz and Microsoft Agent Master certificate of completion awarded to Lawal Adamu" /><p>Certified Agent Master · Promotion 2026</p></section></div>}
     </div>
   )
