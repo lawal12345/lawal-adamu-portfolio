@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lawaladamportfolio.space/sitemap.xml
+Sitemap: https://lawaladamuportfolio.space/sitemap.xml
